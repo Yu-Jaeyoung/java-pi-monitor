@@ -4,6 +4,14 @@ Raspberry Pi의 CPU 온도를 읽고 상태를 판정해 HTTP JSON API로 제공
 
 개발 환경에서는 고정 온도로 바로 실행할 수 있고, Raspberry Pi에서는 Linux thermal 파일을 읽도록 전환할 수 있습니다.
 
+## 프로젝트 목적
+
+이 저장소는 학생들에게 제시할 **Java · Test · Docker 종합 미션**을 설계하기 위해 전체 과정을 미리 구현하고 검증한 예제 프로젝트입니다.
+
+- 학생용 요구사항과 단계별 과제는 [STUDENT_MISSION.md](STUDENT_MISSION.md)에서 확인할 수 있습니다.
+- 현재 코드는 미션의 주요 흐름이 실제로 동작하는지 확인한 사전 시연 결과입니다.
+- 학생은 미션 문서를 따라 온도 판정, 테스트, HTTP API, Docker, Raspberry Pi 연동을 단계적으로 구현할 수 있습니다.
+
 ## 한눈에 보기
 
 | 항목 | 내용 |
@@ -39,7 +47,7 @@ flowchart LR
 | `60°C` 이상, `80°C` 미만 | `WARNING` |
 | `80°C` 이상 | `CRITICAL` |
 
-## 완료된 작업
+## 사전 시연에서 검증한 작업
 
 | 구분 | 작업 내용 |
 | --- | --- |
@@ -143,6 +151,8 @@ docker compose config --quiet
 
 ```text
 .
+├── README.md
+├── STUDENT_MISSION.md
 ├── Dockerfile
 ├── compose.yaml
 ├── build.gradle

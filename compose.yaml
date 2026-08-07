@@ -8,3 +8,11 @@ services:
 
     ports:
       - "8080:8080"
+
+    # In Raspberry Pi
+    # environment:
+      # TEMPERATURE_MODE: linux
+      # TEMPERATURE_PATH: /host/thermal/temp
+
+    # volumes:
+      # - /sys/class/thermal/thermal_zone0/temp:/host/thermal/temp:ro

@@ -1,17 +1,22 @@
+import com.sun.net.httpserver.HttpServer;
+
+import java.io.IOException;
+import java.net.InetSocketAddress;
+
 public class Main {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IOException {
 
         TemperatureReader reader = new FixedTemperatureReader(72.5);
 
         TemperatureEvaluator evaluator = new TemperatureEvaluator();
 
-        double temperature = reader.read();
+        HttpServer server = HttpServer.create(new InetSocketAddress(8080), 0);
 
-        SystemStatus status = evaluator.evaluate(temperature);
+        server.createContext("/status", new StatusHandler(reader, evaluator));
 
-        System.out.printf("CPU Temperature: %.1f°C%n", temperature);
+        server.start();
 
-        System.out.println("Status: " + status);
+        System.out.println("Server started: http://localhost:8080");
     }
 }
